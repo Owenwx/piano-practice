@@ -104,6 +104,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;st
 @container(max-height:435px) and (max-width:809px){#readout{display:none}}
 @container(max-width:1020px) and (min-height:436px) and (min-width:571px){#readout{gap:3px;font-size:11px}#readout span{padding:2px}}
 @container(max-width:540px) and (max-height:435px){#hands button:nth-child(n+2)::before{display:none}}
+#zoom #auto.on{background:#203e41;color:var(--mint)}
+@container(max-height:435px) and (max-width:610px){#zoom button.icon{display:inline-flex;width:27px}#zoom #auto{display:inline-flex}#detailbar .tools{gap:4px}}
+@container(max-height:435px) and (max-width:505px){#detailbar #fingers{display:none}}
 </style></head>
 <body>
 <style>
@@ -314,7 +317,7 @@ window.practiceLoad=(()=>{
 <div class="tools"><button id="rotate" title="切换横竖布局" aria-label="切换横竖布局" data-i="rotate"><span class="txt">横竖屏</span></button><button class="icon" data-i="full" id="full" title="全屏" aria-label="全屏"></button><button id="settings" class="icon" data-i="settings" title="练习设置与说明" aria-label="练习设置与说明"></button></div></header>
 <section id="map"><div id="mapTitle"><b>全曲概览</b><span id="region"></span><span class="hint">拖动定位　·　白框对应下方卷帘</span></div><div class="area"><canvas id="mini" aria-label="全曲概览，点按或拖动定位时间"></canvas></div></section>
 <section class="stage"><div class="row" id="detailbar"><div class="inline" id="current"><b>当前键位</b><small id="range"></small></div><div class="legend"><span><i style="background:#58adff"></i>左手<bdi class="extra">低音</bdi></span><span class="extra"><i style="background:#6de1e4"></i>左手和声</span><span><i style="background:#ffb569"></i>右手<bdi class="extra">高声部</bdi></span><span class="extra"><i style="background:#ff897c"></i>右手和声</span><span class="extra"><i style="background:#c2a4ff"></i>可选音</span></div>
-<div id="readout"></div><div class="tools"><button class="on" id="fingers">建议指法</button><div class="inline" id="zoom"><button class="icon" data-i="minus" id="minus" title="缩小键位" aria-label="缩小键位"></button><button id="auto" class="on">自动跟随</button><button class="icon" data-i="plus" id="plus" title="放大键位" aria-label="放大键位"></button></div></div></div>
+<div id="readout"></div><div class="tools"><button class="on" id="fingers">建议指法</button><div class="inline" id="zoom"><button class="icon" data-i="minus" id="minus" title="缩小键位" aria-label="缩小键位"></button><button id="auto" aria-pressed="false">自动跟随</button><button class="icon" data-i="plus" id="plus" title="放大键位" aria-label="放大键位"></button></div></div></div>
 <div class="area"><canvas id="roll" aria-label="局部钢琴卷帘，向上拖动快退，向下拖动快进"></canvas></div></section>
 <section class="player">
 <div class="time"><div class="seg" id="source" role="group" aria-label="播放音源"><button aria-pressed="false">钢琴</button><button aria-pressed="true" class="on">原曲</button></div><span id="clock">00:00</span><div class="area"><canvas id="wave" tabindex="0" role="slider" aria-label="原曲进度" aria-valuemin="0" aria-valuemax="229.748"></canvas></div><span>03:50</span></div>
@@ -326,9 +329,9 @@ window.practiceLoad=(()=>{
 <div id="panel" hidden><div class="box" role="dialog" aria-label="练习设置与说明"><div class="row"><h2>练习设置</h2><button id="close" data-i="close" class="icon" aria-label="关闭"></button></div>
 <div class="row">卷帘预览<select id="look"><option value="2">2 秒</option><option value="3.5">3.5 秒</option><option selected value="5">5 秒</option><option value="7">7 秒</option></select></div>
 <div class="row">音名显示<select id="labels"><option>显示音名</option><option>仅标 C 键</option><option>隐藏音名</option></select></div>
-<div class="row"><button id="first">钢琴入口</button><button id="begin">回到 00:00</button><button id="reset">重置视图</button></div>
+<div class="row"><button id="first">钢琴入口</button><button id="begin">回到 00:00</button><button id="reset">全音域</button></div>
 <p>从原曲开头播放。点「钢琴入口」跳到第一组按键（00:01.67）。波形可拖动定位，前后按钮暂停并逐组查看。连续点击 A–B 循环，依次设置起点、终点和取消。</p>
-<p>点按或拖动全曲概览定位，白框对应下方预览。上下滑动卷帘微调时间，左右滑动平移音区，双指缩放。点击「自动跟随」恢复自动取景。横竖屏只旋转页面布局，再点一次恢复。</p>
+<p>点按或拖动全曲概览定位，白框对应下方预览。上下滑动卷帘微调时间，左右滑动平移音区，双指缩放。默认显示全音域。点「＋」「−」手动缩放，点「自动跟随」放大当前音区，再点一次回到全音域。横竖屏只旋转页面布局，再点一次恢复。</p>
 <p>蓝色为左手低音，青色为左手和声。橙色为右手高声部，珊瑚色为右手和声。紫色标出跨度过大或叠录处的可选音，只在双手视图显示，可省略，不标指号。数字 1–5 从拇指到小指，音名旁和按键上的数字是建议指法。分手按钮只筛选显示，不改变播放音源。</p>
 <p>「原曲」播放由 re:plus《Autumn Leaf》原始 FLAC 转码的音频，「钢琴」播放从中分离出的钢琴，可能残留其他乐器。两种模式共用同一套钢琴卷帘，切换时保留进度、速度和循环区间。音符、时值和双手分工均为估计，踏板延音与叠录会影响判断。建议指法按手型和前后衔接计算，可按实际手感调整。</p></div></div>
 <div id="toast" role="status" hidden></div><audio preload="auto" playsinline id="audio"></audio><audio preload="auto" playsinline id="original"></audio></main>
@@ -338,7 +341,7 @@ const $=s=>document.getElementById(s), app=$('app'), duration=229.748, first=not
 const paths={rotate:'M3 8V4h4 M3 4l4 4 M21 16v4h-4 M21 20l-4-4 M11 3l10 10-8 8L3 11Z',full:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',minus:'M5 12h14',plus:'M5 12h14M12 5v14',prev:'M5 5v14M19 5L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',play:'M7 4L20 12 7 20Z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',close:'M6 6l12 12M6 18L18 6'};
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.i)));
-let rotated=false,follow=true,span=0,center=20,hand=0,fingers=true,look=5,labels=0,A=null,B=null,now=0,drag=false,task=0,toastTimer,ready=false,view=[9,28],layoutTime=-1;
+let rotated=false,follow=false,span=52,center=26,hand=0,fingers=true,look=5,labels=0,A=null,B=null,now=0,drag=false,task=0,toastTimer,ready=false,view=[0,52],layoutTime=-1;
 const keys=[],white=[],colors=['#58adff','#6de1e4','#ff897c','#ffb569','#c2a4ff'],mint='#65efd0';
 for(let p=21;p<=108;p++){
  let b=[1,3,6,8,10].includes(p%12),x=white.length+(b?0:.5);
@@ -356,15 +359,15 @@ function fit(id,fn){
  let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);fn(c,w,h)
 }
 function visible(n){return !hand||1+(n[3]>>1)===hand}
-function framing(t,near){
+function framing(t,near){if(!follow)return;
  let use=near.filter(n=>n[0]<=t+look*100&&n[0]+n[1]>=t-32);
  if(!use.length)use=near;if(!use.length&&follow)return;
  let xs=use.map(n=>keys[n[2]].x),lo=Math.min(...xs),hi=Math.max(...xs);
  let width=span||clamp(Math.ceil(hi-lo+5),$('roll').clientWidth<520?13:18,38);
  width=Math.max(width,Math.ceil(hi-lo+1));
  let x=clamp(Math.round((hi+lo-width)/2),0,52-width);if(follow){if(x>=lo)x--;if(x+width<=hi)width++;width=Math.min(52-x,width)}
- if(!follow){width=span||view[1];x=clamp(Math.round(center-width/2),0,52-width)}
- else if(layoutTime>=0&&t-layoutTime<100&&t>=layoutTime&&lo>=view[0]+.5&&hi<view[0]+view[1]-.4)return;
+ 
+ if(layoutTime>=0&&t-layoutTime<100&&t>=layoutTime&&lo>=view[0]+.5&&hi<view[0]+view[1]-.4)return;
  else if(layoutTime>=0&&width<=view[1]&&width>view[1]-7&&lo>view[0]+1&&hi<view[0]+view[1]-1)return;
  view=[x,width];layoutTime=t;center=x+width/2
 }
@@ -561,12 +564,13 @@ $('loop').onclick=()=>{
  else if(B===null){if(Math.abs(now-A)<.25)return toast('请先向后移动至少 0.25 秒');B=Math.max(now,A);A=Math.min(now,A);$('loopText').textContent='取消循环';toast(fmt(A)+' – '+fmt(B)+' 循环');jump(A)}
  else {loopReset();toast('已取消循环')}paint()
 };
-Array.from($('hands').children).forEach((btn,i)=>btn.onclick=()=>{hand=i;Array.from($('hands').children).forEach((b,j)=>b.classList.toggle('on',i===j));reset();if(i)toast('仅显示'+btn.textContent+' · 音源不变')});
-function mode(b){follow=b;$('auto').classList.toggle('on',b);$('auto').textContent=b?'自动跟随':'恢复跟随'}
-function reset(){span=0;mode(true);layoutTime=-1;paint()}
+Array.from($('hands').children).forEach((btn,i)=>btn.onclick=()=>{hand=i;Array.from($('hands').children).forEach((b,j)=>b.classList.toggle('on',i===j));layoutTime=-1;paint();if(i)toast('仅显示'+btn.textContent+' · 音源不变')});
+function mode(b){follow=b;$('auto').classList.toggle('on',b);$('auto').setAttribute('aria-pressed',String(b))}
+function reset(){span=52;layoutTime=-1;pan(26)}
+function startFollow(){span=0;mode(true);layoutTime=-1;paint()}
 function pan(x){span=span||view[1];mode(false);center=clamp(x,span/2,52-span/2);view=[Math.round(center-span/2),span];paint()}
 function zoom(w){span=clamp(Math.round(w),7,52);pan(center)}
-$('minus').onclick=()=>zoom(view[1]+4);$('plus').onclick=()=>zoom(view[1]-4);$('auto').onclick=()=>follow?pan(center):reset();
+$('minus').onclick=()=>zoom(view[1]+4);$('plus').onclick=()=>zoom(view[1]-4);$('auto').onclick=()=>follow?reset():startFollow();
 $('fingers').onclick=()=>{fingers=!fingers;$('fingers').classList.toggle('on',fingers);paint()};
 $('look').onchange=e=>{look=+e.target.value;layoutTime=-1;paint()};
 $('labels').onchange=e=>{labels=e.target.selectedIndex;paint()};
